@@ -54,7 +54,7 @@ function ValidateOSVersion
     }
     else
     {
-        if ($OS.Caption.contains("Server") -eq $true)
+        if ($OS.Caption.contains("Server") -eq $true -or $OS.Caption.Contains("Stack HCI") -eq $true)
         {
             $global:IsServerSKU = $true
         }
@@ -79,7 +79,7 @@ function ValidateHyperVRole
     else
     {
         $hyperv = Get-WindowsOptionalFeature -online -FeatureName Microsoft-Hyper-V-All
-        if ($hyperv.State -eq "Enabled")
+        if ($hyperv.State -eq "Enabled" -or $hyperv.InstallState -eq "Installed")
         {
             $Installed = $true
         }
